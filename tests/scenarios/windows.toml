@@ -1,0 +1,22 @@
+name = "When one window's page saves the note, the others read it again"
+
+# Two notes pages, as in two windows.
+[[steps]]
+open-page = "notes"
+
+[[steps]]
+web-hello = true
+
+[[steps]]
+open-page = "notes"
+
+[[steps]]
+web-hello = true
+
+[[steps]]
+page = 1
+web-send = { type = "saved" }
+
+[[steps]]
+page = 2
+expect-web-post = { type = "reload" }

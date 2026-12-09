@@ -1,0 +1,23 @@
+name = "A link opens in the browser only after the user says yes"
+
+[[steps]]
+open-page = "notes"
+
+[[steps]]
+web-hello = true
+
+[[steps]]
+web-send = { type = "sdk.call", id = 1, op = "openUrl", args = { url = "https://example.com/recipes" } }
+expect-dialog = { title = "Open in the browser?", body-contains = "https://example.com/recipes" }
+
+[[steps]]
+answer = "cancel"
+expect-web-post = { type = "sdk.reply", id = 1, ok = true, value = false }
+
+[[steps]]
+web-send = { type = "sdk.call", id = 2, op = "openUrl", args = { url = "https://example.com/recipes" } }
+
+[[steps]]
+answer = "ok"
+expect-web-post = { type = "sdk.reply", id = 2, ok = true, value = true }
+expect-open-url = "https://example.com/recipes"

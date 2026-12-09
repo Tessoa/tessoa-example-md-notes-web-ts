@@ -1,0 +1,19 @@
+name = "A text file dropped on the editor is read into the note"
+
+[[files]]
+from = "text/three-lines.txt"
+as = "list.md"
+
+[[steps]]
+open-page = "notes"
+
+[[steps]]
+web-hello = true
+
+[[steps]]
+web-drop-files = ["list.md"]
+expect-web-post = { type = "sdk.files-dropped", files = [{ ref = 1, name = "list.md", isDir = false }] }
+
+[[steps]]
+web-send = { type = "sdk.call", id = 1, op = "refs.read", args = { ref = 1 } }
+expect-web-post = { type = "sdk.reply", id = 1, ok = true, value = "one\ntwo\nthree\n" }

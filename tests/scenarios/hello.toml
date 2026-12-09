@@ -1,0 +1,22 @@
+name = "The page answers the web content's hello with what tessoa kept for it"
+
+# Where the page is drawn from its tree (a tessoa or a runner that does not
+# know web pages), it says so.
+[[steps]]
+open-page = "notes"
+expect-tree-contains = { kind = "text", text = "This page needs a newer version of tessoa." }
+
+[[steps]]
+web-hello = true
+expect-web-post = '{"type":"sdk.welcome","state":null}'
+
+# The web content keeps its layout as the page's state.
+[[steps]]
+web-send = { type = "sdk.state", state = { layout = "preview" } }
+
+[[steps]]
+restart = true
+
+[[steps]]
+web-hello = true
+expect-web-post = { type = "sdk.welcome", state = { layout = "preview" } }

@@ -1,0 +1,25 @@
+[plugin]
+id = "com.example.md-notes"
+name = "Markdown notes"
+version = "0.1.0"
+# A script plugin does not import the interface itself (the engine does), so
+# it can name the interface it was first written for: on a runner from before
+# web pages it still loads, and the page shows one line asking for a newer
+# tessoa instead of the notes.
+api = "tessoa:plugin@0.2.0"
+min-host = "0.33.1"
+
+[entry]
+kind = "js"
+file = "dist/plugin.js"
+
+[[pages]]
+id = "notes"
+title = "Markdown notes"
+icon = "rename"
+single = true
+web = "dist/web/index.html"
+
+# Files dropped on the editor are read into the note.
+[permissions]
+files = ["read-selected"]

@@ -1,0 +1,24 @@
+name = "The note is kept in the storage, and the tab is named after its heading"
+
+[[steps]]
+open-page = "notes"
+
+[[steps]]
+web-hello = true
+
+[[steps]]
+web-send = { type = "sdk.call", id = 1, op = "storage.get", args = { key = "note" } }
+expect-web-post = '{"type":"sdk.reply","id":1,"ok":true,"value":null}'
+
+[[steps]]
+web-send = { type = "sdk.call", id = 2, op = "storage.set", args = { key = "note", value = "# Groceries\n\n- milk" } }
+expect-web-post = { type = "sdk.reply", id = 2, ok = true }
+expect-storage = { key = "note", text = "# Groceries\n\n- milk" }
+
+[[steps]]
+web-send = { type = "title", title = "Groceries" }
+expect-title = "Groceries"
+
+[[steps]]
+web-send = { type = "title", title = "" }
+expect-title = "Markdown notes"

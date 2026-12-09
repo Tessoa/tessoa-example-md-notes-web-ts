@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="app.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="t-row bar">
+      <t-select id="layout" data-tip="What the page shows">
+        <t-option value="both">Editor and preview</t-option>
+        <t-option value="editor">Editor only</t-option>
+        <t-option value="preview">Preview only</t-option>
+      </t-select>
+      <button id="link" class="t-quiet" data-tip="Insert a link at the cursor">Link</button>
+      <button id="copy" class="t-quiet" data-tip="Copy the note as Markdown">Copy</button>
+      <span class="t-grow"></span>
+      <span id="status" class="t-dim"></span>
+    </header>
+    <main id="main" class="both">
+      <textarea id="editor" spellcheck="false" placeholder="Write Markdown here, or drop a text file on it." data-drop-files></textarea>
+      <article id="preview"></article>
+    </main>
+  </body>
+</html>

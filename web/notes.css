@@ -1,0 +1,67 @@
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.bar {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--t-border);
+}
+
+#layout {
+  min-width: 12em;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+main.editor {
+  grid-template-columns: 1fr;
+}
+
+main.editor #preview,
+main.preview #editor {
+  display: none;
+}
+
+main.preview {
+  grid-template-columns: 1fr;
+}
+
+#editor {
+  border: 0;
+  border-radius: 0;
+  border-right: 1px solid var(--t-border);
+  padding: 16px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  line-height: 1.5;
+  background: var(--t-surface);
+}
+
+#preview {
+  overflow: auto;
+  padding: 8px 24px 24px;
+}
+
+#preview h1,
+#preview h2,
+#preview h3 {
+  margin: 1em 0 0.4em;
+  line-height: 1.25;
+}
+
+#preview blockquote {
+  margin: 0.6em 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--t-border);
+  color: var(--t-text-dim);
+}
